@@ -3,12 +3,12 @@
 #include <SDL3/SDL.h>
 
 #include "base/game_context.hpp"
-#include "base/object_base.hpp"
-#include "base/texture.hpp"
+#include "base/game_object.hpp"
+#include "nab2D/texture.hpp"
 
 #include "ball.hpp"
 
-class Arrow : public ObjectBase
+class Arrow : public GameObject
 {
   private:
     SDL_FPoint position{};

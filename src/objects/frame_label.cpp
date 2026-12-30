@@ -1,7 +1,7 @@
 #include "frame_label.hpp"
 
 FrameLabel::FrameLabel(GameContext &context, Font &font, SDL_FPoint pos)
-    : ObjectBase(context), text(font), position(pos),
+    : GameObject(context), text(font), position(pos),
       settings(std::addressof(context.getSettings()))
 {
     timer.start();

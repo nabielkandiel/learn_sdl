@@ -3,7 +3,7 @@
 #include "common/CommonEnums.hpp"
 
 Ball::Ball(GameContext &context, SDL_FPoint bounds, bool use_arrow)
-    : ObjectBase(context), CollidableBase(context.getCollisionManager()),
+    : GameObject(context), CollidableBase(context.getCollisionManager()),
       sprite(context.getResourceManager().getTexture(Textures::BALL),
              {ballDir::LEFT, ballDir::UP, ballDir::DOWN, ballDir::RIGHT}),
       maxBounds(bounds)

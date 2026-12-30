@@ -3,11 +3,11 @@
 #include <memory>
 #include <vector>
 
-#include "base/font.hpp"
+#include "nab2D/font.hpp"
 #include "base/game_context.hpp"
 #include "base/input_manager.hpp"
 #include "base/settings.hpp"
-#include "base/text.hpp"
+#include "nab2D/text.hpp"
 #include "objects/button.hpp"
 
 class SettingsMenu

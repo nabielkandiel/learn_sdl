@@ -1,11 +1,13 @@
 
 #include "resource_manager.hpp"
 #include "base/utility.h"
+#include "config.h"
 
 ResourceManager::ResourceManager()
 {
 
-    font_map[Fonts::MONTSERRAT] = "Montserrat/Montserrat-VariableFont_wght.ttf";
+    font_map[Fonts::MONTSERRAT] =
+        std::string(FONT_PATH) + "Montserrat/Montserrat-VariableFont_wght.ttf";
 }
 
 ResourceManager::~ResourceManager()

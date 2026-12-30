@@ -1,6 +1,6 @@
 #include "label.hpp"
 
-Label::Label(GameContext &context, Font &font, SDL_FPoint pos) : ObjectBase(context), text(font), position(pos) {}
+Label::Label(GameContext &context, Font &font, SDL_FPoint pos) : GameObject(context), text(font), position(pos) {}
 
 void Label::update(float /*delta_t*/) {}
 

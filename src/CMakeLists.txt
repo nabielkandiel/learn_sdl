@@ -4,17 +4,11 @@ add_subdirectory(config)
 add_executable(main 
     main.cpp
     base/utility.cpp
-    base/texture.cpp
-    base/text.cpp
     base/game_context.cpp
     base/settings.cpp
-    base/sprites.hpp
     base/timer.cpp
-    base/object_base.cpp
+    base/game_object.cpp
     base/resource_manager.cpp
-    base/input_manager.cpp
-    base/collidable_base.cpp
-    base/collision_manager.cpp
     objects/ball.cpp
     objects/button.cpp
     objects/frame_label.cpp

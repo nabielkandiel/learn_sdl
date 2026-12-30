@@ -1,11 +1,11 @@
 #pragma once
 
-#include "base/font.hpp"
+#include "nab2D/font.hpp"
 #include "base/game_context.hpp"
-#include "base/object_base.hpp"
-#include "base/text.hpp"
+#include "base/game_object.hpp"
+#include "nab2D/text.hpp"
 
-class Label : public ObjectBase
+class Label : public GameObject
 {
   private:
     Text text;

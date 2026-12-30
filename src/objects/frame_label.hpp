@@ -1,13 +1,13 @@
 #pragma once
 
-#include "base/font.hpp"
+#include "nab2D/font.hpp"
 #include "base/game_context.hpp"
-#include "base/object_base.hpp"
+#include "base/game_object.hpp"
 #include "base/settings.hpp"
-#include "base/text.hpp"
+#include "nab2D/text.hpp"
 #include "base/timer.hpp"
 
-class FrameLabel : public ObjectBase
+class FrameLabel : public GameObject
 {
   private:
     Text text;

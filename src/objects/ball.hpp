@@ -2,14 +2,14 @@
 
 #include <SDL3/SDL.h>
 
-#include "base/collidable_base.hpp"
 #include "base/game_context.hpp"
-#include "base/object_base.hpp"
-#include "base/sprites.hpp"
+#include "base/game_object.hpp"
+#include "nab2D/collidable_base.hpp"
+#include "nab2D/sprites.hpp"
 
 #include <algorithm>
 
-class Ball : public ObjectBase, public CollidableBase
+class Ball : public GameObject, public CollidableBase
 {
   private:
     enum class ballDir : uint8_t

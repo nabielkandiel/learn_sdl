@@ -2,7 +2,7 @@
 
 #include <unordered_map>
 
-#include "base/texture.hpp"
+#include "nab2D/texture.hpp"
 #include "common/CommonEnums.hpp"
 
 class ResourceManager

@@ -4,7 +4,7 @@
 #include "common/CommonEnums.hpp"
 
 Arrow::Arrow(GameContext &context, std::optional<SDL_FPoint> pos, Ball &ball)
-    : ObjectBase(context), ball(ball),
+    : GameObject(context), ball(ball),
       texture(context.getResourceManager().getTexture(Textures::ARROW))
 {
     if (pos) {

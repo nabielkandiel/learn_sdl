@@ -12,48 +12,44 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIG>")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIG>")
 
-# This assumes the SDL source is available in vendored/SDL
-add_subdirectory(vendored/SDL EXCLUDE_FROM_ALL)
-add_subdirectory(vendored/SDL3_Image EXCLUDE_FROM_ALL)
-add_subdirectory(vendored/SDL_ttf EXCLUDE_FROM_ALL)
-
+# my rendering library, this also brings in SDL, SDL_image and SDL_ttf
+add_subdirectory(vendored/nab2Dlib)
 add_subdirectory(src)
 
 # add warnings for my binaries
-if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
-    target_compile_options(main PRIVATE
-        -Wall
-        -Wextra
-        -Wpedantic
-        -Wshadow
-        -Wconversion
-        -Wsign-conversion
-    )
-elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-    target_compile_options(main PRIVATE
-        -Wall
-        -Wextra
-        -Wpedantic
-        -Wshadow
-        -Wconversion
-        -Wsign-conversion
-        -Wmisleading-indentation
-    )
-elseif(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-    target_compile_options(main PRIVATE
-        /W4 # Severe, specific, and informational warnings
-        /permissive- # Enforces standards conformance
-    )
-endif()
+function(enable_warnings target)
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
+        target_compile_options(${target} PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+            -Wshadow
+            -Wconversion
+            -Wsign-conversion
+        )
+    elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        target_compile_options(${target} PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+            -Wshadow
+            -Wconversion
+            -Wsign-conversion
+            -Wmisleading-indentation
+        )
+    elseif(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+        target_compile_options(${target} PRIVATE
+            /W4 # Severe, specific, and informational warnings
+            /permissive- # Enforces standards conformance
+        )
+    endif()
+endfunction()
 
-# add includes
-target_include_directories(main SYSTEM PRIVATE 
-    ${CMAKE_CURRENT_SOURCE_DIR}/vendored/SDL/include
-    ${CMAKE_CURRENT_SOURCE_DIR}/vendored/SDL3_Image/include
-    ${CMAKE_CURRENT_SOURCE_DIR}/vendored/SDL_ttf/include)
+enable_warnings(nab2D)
+enable_warnings(main)
 
-# Link to the actual SDL3 library.
-target_link_libraries(main PRIVATE SDL3::SDL3 SDL3_image::SDL3_image SDL3_ttf::SDL3_ttf)
+# Link to nab2D, which also links the actual SDL3 libraries.
+target_link_libraries(main PRIVATE nab2D)
 
 # Automatically copy compile_commands.json to the central build/ folder on every configure
 if(CMAKE_EXPORT_COMPILE_COMMANDS)

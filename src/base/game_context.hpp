@@ -10,12 +10,13 @@
 
 #include "common/CommonEnums.hpp"
 
-#include "collision_manager.hpp"
-#include "entity_manager.hpp"
 #include "input_manager.hpp"
 #include "resource_manager.hpp"
 #include "settings.hpp"
 #include "utility.h"
+
+#include "nab2D/collision_manager.hpp"
+#include "nab2D/entity_manager.hpp"
 
 class GameContext
 {

@@ -9,9 +9,9 @@
 #include <utility>
 
 #include "base/game_context.hpp"
-#include "base/object_base.hpp"
-#include "base/sprites.hpp"
-#include "base/text.hpp"
+#include "base/game_object.hpp"
+#include "nab2D/sprites.hpp"
+#include "nab2D/text.hpp"
 #include "common/CommonEnums.hpp"
 
 struct ButtonStyle
@@ -28,7 +28,7 @@ struct ButtonStyle
     float iconGap = 10.0F;
 };
 
-class Button : public ObjectBase
+class Button : public GameObject
 {
   public:
     enum class ButtonState : uint8_t
@@ -147,7 +147,6 @@ class Button : public ObjectBase
 
     [[nodiscard]] bool isInside(float mouse_x, float mouse_y) const;
     [[nodiscard]] SDL_Color baseColor() const;
-    void fillRoundedRect(SDL_Renderer *renderer, SDL_Color color);
 
     void handleMouseMotion();
     void handleMouseButtonDown();
